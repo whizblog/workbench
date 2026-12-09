@@ -1,0 +1,27 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getPosts } from '../../lib/content.js';
+import { withBase } from '../../lib/paths.js';
+import { renderMarkdown } from '../../../lib/markdown.mjs';
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+const { post } = Astro.props;
+---
+
+<Layout title={post.title} description={post.summary}>
+  <article class="detail">
+    <a class="back" href={withBase('/#collection')}>
+      Back to Workbench
+    </a>
+    <div class="detail-meta">
+      <span class="tag">{post.metadata.kind}</span>
+    </div>
+    <h1>{post.title}</h1>
+    <p class="dek">{post.summary}</p>
+    <div class="prose" set:html={renderMarkdown(post.content)} />
+  </article>
+</Layout>

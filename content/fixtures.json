@@ -1,0 +1,136 @@
+[
+  {
+    "slug": "workbench-list",
+    "title": "List bookmarks",
+    "summary": "Retrieve a collection of example bookmark records.",
+    "content": "## List bookmarks\n\nRetrieve a collection of example bookmark records.\n\n### Contract\n\nThis is reference content for a fictional Bookmarks API. The samples use a reserved example.test host and never send a request.\n\n### Authentication\n\nYOUR_TOKEN is a placeholder. Never paste a real credential into a public code example.",
+    "status": "published",
+    "post_type": "post",
+    "date": "2026-12-01T10:00:00Z",
+    "pinned": false,
+    "featured_image": "",
+    "tags": ["starter-workbench"],
+    "metadata": {
+      "starter": "workbench",
+      "kind": "endpoint",
+      "method": "GET",
+      "path": "/bookmarks",
+      "params": [
+        {
+          "name": "collection",
+          "type": "string",
+          "required": false,
+          "description": "Limit results to a collection."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Maximum number of records to return."
+        }
+      ],
+      "response": {
+        "items": [
+          {
+            "id": "bookmark_01",
+            "title": "A useful beginning",
+            "collection": "reading"
+          }
+        ],
+        "total": 1
+      },
+      "version": "v1"
+    }
+  },
+  {
+    "slug": "workbench-get",
+    "title": "Read one bookmark",
+    "summary": "Read the complete example representation of a bookmark.",
+    "content": "## Read one bookmark\n\nRead the complete example representation of a bookmark.\n\n### Contract\n\nThis is reference content for a fictional Bookmarks API. The samples use a reserved example.test host and never send a request.\n\n### Authentication\n\nYOUR_TOKEN is a placeholder. Never paste a real credential into a public code example.",
+    "status": "published",
+    "post_type": "post",
+    "date": "2026-12-01T10:00:00Z",
+    "pinned": false,
+    "featured_image": "",
+    "tags": ["starter-workbench"],
+    "metadata": {
+      "starter": "workbench",
+      "kind": "endpoint",
+      "method": "GET",
+      "path": "/bookmarks/bookmark_01",
+      "params": [],
+      "response": {
+        "id": "bookmark_01",
+        "title": "A useful beginning",
+        "url": "https://example.org"
+      },
+      "version": "v1"
+    }
+  },
+  {
+    "slug": "workbench-create",
+    "title": "Create a bookmark",
+    "summary": "Describe an example write request without executing it.",
+    "content": "## Create a bookmark\n\nDescribe an example write request without executing it.\n\n### Contract\n\nThis is reference content for a fictional Bookmarks API. The samples use a reserved example.test host and never send a request.\n\n### Authentication\n\nYOUR_TOKEN is a placeholder. Never paste a real credential into a public code example.",
+    "status": "published",
+    "post_type": "post",
+    "date": "2026-12-01T10:00:00Z",
+    "pinned": false,
+    "featured_image": "",
+    "tags": ["starter-workbench"],
+    "metadata": {
+      "starter": "workbench",
+      "kind": "endpoint",
+      "method": "POST",
+      "path": "/bookmarks",
+      "params": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "A short human-readable title."
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "required": true,
+          "description": "The HTTPS destination."
+        }
+      ],
+      "response": {
+        "id": "bookmark_02",
+        "title": "Another useful thing",
+        "created": true
+      },
+      "version": "v1"
+    }
+  },
+  {
+    "slug": "workbench-collections",
+    "title": "List collections",
+    "summary": "Discover the example groups used by the fictional API.",
+    "content": "## List collections\n\nDiscover the example groups used by the fictional API.\n\n### Contract\n\nThis is reference content for a fictional Bookmarks API. The samples use a reserved example.test host and never send a request.\n\n### Authentication\n\nYOUR_TOKEN is a placeholder. Never paste a real credential into a public code example.",
+    "status": "published",
+    "post_type": "post",
+    "date": "2026-12-01T10:00:00Z",
+    "pinned": false,
+    "featured_image": "",
+    "tags": ["starter-workbench"],
+    "metadata": {
+      "starter": "workbench",
+      "kind": "endpoint",
+      "method": "GET",
+      "path": "/collections",
+      "params": [],
+      "response": {
+        "items": [
+          {
+            "id": "reading",
+            "name": "Things to read"
+          }
+        ]
+      },
+      "version": "v1"
+    }
+  }
+]

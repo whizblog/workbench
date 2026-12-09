@@ -1,0 +1,29 @@
+{
+  "name": "@whizblog/workbench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A three-pane API reference with endpoint metadata, code tabs, and example responses.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test",
+    "seed": "node --env-file-if-exists=.env scripts/seed.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "marked": "18.4.0",
+    "sanitize-html": "2.18.2",
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "prettier": "3.10.2",
+    "prettier-plugin-astro": "1.1.2"
+  }
+}

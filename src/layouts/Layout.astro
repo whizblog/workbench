@@ -1,0 +1,88 @@
+---
+import { withBase } from '../lib/paths.js';
+import {
+  title as siteTitle,
+  description as siteDescription,
+  starter,
+} from '../lib/content.js';
+import '../styles/global.css';
+const { title = siteTitle, description = siteDescription } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en" class={starter} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title===siteTitle?title:title+' · '+siteTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <script
+      is:inline
+      src={withBase('/theme.js')}
+      data-theme-key={'whiz-theme:' + starter}
+    ></script>
+    <script
+      is:inline
+      type="module"
+      src={withBase('/interactions.js')}
+      defer
+    ></script>
+  </head>
+  <body>
+    {import.meta.env.PUBLIC_DEMO === '1' && (
+      <aside class="demo-banner">
+        Fictional sample content ·{' '}
+        <a href="https://whizblog.github.io/">Explore all Whiz starters</a>
+      </aside>
+    )}
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header class="site-header">
+      <a class="brand" href={withBase('/')}>
+        Workbench
+      </a>
+      <nav aria-label="Main">
+        <a href={withBase('/#collection')}>Reference</a>
+        <a class="source-link" href={'https://github.com/whizblog/' + starter}>
+          Source
+        </a>
+        <div class="theme-switch" role="group" aria-label="Color theme">
+          <button
+            type="button"
+            data-theme-value="light"
+            aria-label="Use light theme"
+            aria-pressed="false"
+          >
+            Light
+          </button>
+          <button
+            type="button"
+            data-theme-value="dark"
+            aria-label="Use dark theme"
+            aria-pressed="false"
+          >
+            Dark
+          </button>
+        </div>
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <span>A contract made clear.</span>
+      <span>
+        Content powered by <a href="https://whiz.pub/">Whiz</a> ·{' '}
+        <a href={'https://github.com/whizblog/' + starter}>MIT starter</a>
+      </span>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,138 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getPosts, formatDate } from '../lib/content.js';
+import { withBase } from '../lib/paths.js';
+import { renderMarkdown } from '../../lib/markdown.mjs';
+const posts = await getPosts();
+import { requestExample } from '../../public/logic.js';
+---
+
+<Layout>
+  <div class="api-workspace" id="collection">
+    <aside class="api-sidebar">
+      <span class="eyebrow">BOOKMARKS API</span>
+      <h1>
+        A clear
+        <br />
+        reference.
+      </h1>
+      <span class="api-version">Fictional API · v1</span>
+      <nav aria-label="API endpoints">
+        {posts.map((p, i) => (
+          <a
+            href={withBase('/entry/' + p.slug + '/')}
+            data-endpoint-link={p.slug}
+            aria-current={i === 0 ? 'page' : undefined}
+          >
+            <span class={'method method-' + p.metadata.method.toLowerCase()}>
+              {p.metadata.method}
+            </span>
+            <span>{p.title}</span>
+          </a>
+        ))}
+      </nav>
+      <p class="page-note">
+        Reference content only. Requests use a reserved example host and are
+        never executed by this page.
+      </p>
+    </aside>
+    <section class="endpoint-docs">
+      {posts.map((p) => (
+        <article data-endpoint-panel={p.slug}>
+          <span class="eyebrow">ENDPOINT REFERENCE</span>
+          <h2>{p.title}</h2>
+          <div class="endpoint-path">
+            <span class={'method method-' + p.metadata.method.toLowerCase()}>
+              {p.metadata.method}
+            </span>
+            <code>{p.metadata.path}</code>
+          </div>
+          <p class="dek">{p.summary}</p>
+          <div class="prose" set:html={renderMarkdown(p.content)} />
+          <section class="parameter-section">
+            <h3>
+              {p.metadata.method === 'GET'
+                ? 'Query parameters'
+                : 'Request body'}
+            </h3>
+            {p.metadata.params.length ? (
+              <div class="parameter-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Field</th>
+                      <th scope="col">Type</th>
+                      <th scope="col">Contract</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {p.metadata.params.map((param) => (
+                      <tr>
+                        <th scope="row">
+                          <code>{param.name}</code>
+                          <small>
+                            {param.required ? 'Required' : 'Optional'}
+                          </small>
+                        </th>
+                        <td>{param.type}</td>
+                        <td>{param.description}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p class="page-note">
+                This endpoint has no parameters in the example contract.
+              </p>
+            )}
+          </section>
+          <a
+            class="endpoint-permalink"
+            href={withBase('/entry/' + p.slug + '/')}
+          >
+            Endpoint permalink
+          </a>
+        </article>
+      ))}
+    </section>
+    <aside class="code-pane">
+      {posts.map((p) => (
+        <section
+          data-code-panel={p.slug}
+          data-method={p.metadata.method}
+          data-path={p.metadata.path}
+        >
+          <div class="code-pane-title">
+            <span>REQUEST EXAMPLE</span>
+            <button data-copy>Copy</button>
+          </div>
+          <div class="code-tabs" role="group" aria-label="Code language">
+            {['curl', 'javascript', 'python'].map((lang) => (
+              <button data-language={lang} aria-pressed={lang === 'curl'}>
+                {lang === 'javascript'
+                  ? 'JavaScript'
+                  : lang === 'python'
+                    ? 'Python'
+                    : 'cURL'}
+              </button>
+            ))}
+          </div>
+          <pre><code data-request-code>{requestExample(p.metadata)}</code></pre>
+          <p class="copy-status" aria-live="polite"></p>
+          <div class="code-pane-title response-title">
+            <span>EXAMPLE RESPONSE</span>
+            <span>
+              {p.metadata.method === 'POST' ? '201 Created' : '200 OK'}
+            </span>
+          </div>
+          <pre class="response-json"><code>{JSON.stringify(p.metadata.response,null,2)}</code></pre>
+          <p class="code-note">
+            Static examples. YOUR_TOKEN is a placeholder; keep real credentials
+            out of public source.
+          </p>
+        </section>
+      ))}
+    </aside>
+  </div>
+</Layout>
