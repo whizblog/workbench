@@ -11,11 +11,15 @@ import { requestExample } from '../../public/logic.js';
   <div class="api-workspace" id="collection">
     <aside class="api-sidebar">
       <span class="eyebrow">BOOKMARKS API</span>
-      <h1>
-        A clear
-        <br />
-        reference.
-      </h1>
+      <h1>Bookmarks API</h1>
+      <label>
+        Find endpoint
+        <input
+          id="endpoint-search"
+          type="search"
+          placeholder="Method or path"
+        />
+      </label>
       <span class="api-version">Fictional API · v1</span>
       <nav aria-label="API endpoints">
         {posts.map((p, i) => (
@@ -41,6 +45,29 @@ import { requestExample } from '../../public/logic.js';
         <article data-endpoint-panel={p.slug}>
           <span class="eyebrow">ENDPOINT REFERENCE</span>
           <h2>{p.title}</h2>
+          <form
+            class="request-builder"
+            data-builder={p.slug}
+            data-method={p.metadata.method}
+            data-path={p.metadata.path}
+            data-response={JSON.stringify(p.metadata.response)}
+          >
+            <h3>Request builder</h3>
+            {p.metadata.params.map((param) => (
+              <label>
+                {param.name}
+                <input
+                  name={param.name}
+                  placeholder={param.type}
+                  data-param={param.name}
+                />
+              </label>
+            ))}
+            <button class="task-action" type="submit">
+              Preview local response
+            </button>
+            <output data-mock-status aria-live="polite"></output>
+          </form>
           <div class="endpoint-path">
             <span class={'method method-' + p.metadata.method.toLowerCase()}>
               {p.metadata.method}
@@ -135,4 +162,9 @@ import { requestExample } from '../../public/logic.js';
       ))}
     </aside>
   </div>
+  <script
+    is:inline
+    type="module"
+    src={withBase('/workspace.js?v=task2')}
+  ></script>
 </Layout>

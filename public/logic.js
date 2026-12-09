@@ -1,13 +1,20 @@
-export function requestExample(endpoint, language = 'curl') {
+export function requestExample(endpoint, language = 'curl', values) {
   const method = endpoint.method,
     path = endpoint.path,
-    url = 'https://api.example.test/v1' + path;
+    base = 'https://api.example.test/v1' + path;
   if (!['GET', 'POST'].includes(method) || !/^\/[a-z0-9_/-]+$/.test(path))
     throw new Error('Invalid endpoint.');
-  const body = JSON.stringify({
+  const data = values || {
     title: 'Another useful thing',
     url: 'https://example.org',
-  });
+  };
+  const query =
+    method === 'GET' && values
+      ? new URLSearchParams(Object.entries(values).filter(([, v]) => v !== ''))
+      : null;
+  const url = base + (query?.size ? '?' + query.toString() : '');
+  const body = JSON.stringify(data);
+  const shell = (s) => "'" + s.replaceAll("'", "'\"'\"'") + "'";
   if (language === 'javascript')
     return (
       'const response = await fetch(' +
@@ -42,7 +49,7 @@ export function requestExample(endpoint, language = 'curl') {
     ' \\\n  --header "Authorization: Bearer YOUR_TOKEN"' +
     (method === 'POST'
       ? ' \\\n  --header "Content-Type: application/json" \\\n  --data ' +
-        JSON.stringify(body)
+        shell(body)
       : '')
   );
 }

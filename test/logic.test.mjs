@@ -23,3 +23,17 @@ test('unsupported or injected paths cannot become code examples', () => {
     /Invalid/,
   );
 });
+
+test('builder query values are encoded and shell bodies quote apostrophes and substitutions', () => {
+  const get = requestExample({ method: 'GET', path: '/bookmarks' }, 'curl', {
+    collection: 'a & b',
+    limit: '2',
+  });
+  assert.match(get, /collection=a\+%26\+b&limit=2/);
+  const post = requestExample({ method: 'POST', path: '/bookmarks' }, 'curl', {
+    title: "reader's $(echo no)",
+    url: 'https://example.org',
+  });
+  assert.ok(post.includes("'\"'\"'"));
+  assert.ok(post.includes('$(echo no)'));
+});

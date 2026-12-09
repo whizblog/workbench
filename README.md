@@ -93,3 +93,13 @@ The fictional fixture content demonstrates the rendering model; it is not a real
 ### Structured fields
 
 Content kinds: endpoint. Required fields by kind: method/path/params/response/version. See the original JSON fixtures and lib/model.mjs for the checked contract. Invalid data fails the build instead of silently changing the reader experience.
+
+## Reader workspace
+
+A three-pane API lab with endpoint search, parameter inputs, generated code, and local mock responses.
+
+- Interactive request builder
+- Generated code languages
+- Local response preview
+
+Whiz supplies the published Markdown and structured metadata. Reader preferences, notes, and progress are local to this device; exports download files without uploading them. No new API credentials or backend writes are introduced by these controls.

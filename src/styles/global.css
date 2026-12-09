@@ -796,3 +796,170 @@ textarea {
     padding-inline: 22px;
   }
 }
+
+/* Task-first interface */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+textarea {
+  width: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 12px;
+  resize: vertical;
+}
+.task-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+.task-bar h1 {
+  font: 650 1.6rem/1.2 system-ui;
+  margin: 0;
+  letter-spacing: -0.04em;
+}
+.task-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.task-tools button,
+.task-action {
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 4px;
+}
+.task-tools label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.task-status {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.task-status:empty {
+  display: none;
+}
+.site-header {
+  padding-block: 16px;
+}
+.site-footer {
+  margin-top: 28px;
+  padding-block: 18px;
+}
+.page-note {
+  font-size: 0.875rem;
+}
+.demo-banner {
+  font-size: 12px;
+  padding-block: 5px;
+}
+@media (max-width: 600px) {
+  .task-bar {
+    align-items: start;
+  }
+  .task-bar h1 {
+    font-size: 1.35rem;
+  }
+  .task-tools {
+    gap: 8px;
+  }
+  .task-tools input {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+@media print {
+  .site-header,
+  .site-footer,
+  .demo-banner,
+  .task-tools,
+  .theme-switch {
+    display: none !important;
+  }
+}
+
+/* Task-first interface */
+.api-sidebar h1 {
+  font-size: 1.4rem;
+  line-height: 1.2;
+  margin: 14px 0;
+}
+.api-sidebar > label {
+  display: grid;
+  gap: 5px;
+  font-size: 0.875rem;
+  margin-block: 15px;
+}
+.api-sidebar input {
+  width: 100%;
+  padding: 8px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.api-workspace {
+  min-height: 85vh;
+}
+.endpoint-docs {
+  padding-top: 20px;
+}
+.request-builder {
+  border: 1px solid var(--line);
+  padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+  margin-block: 20px;
+}
+.request-builder h3 {
+  width: 100%;
+  margin: 0;
+}
+.request-builder label {
+  display: grid;
+  font-size: 0.875rem;
+  gap: 6px;
+  flex: 1;
+  min-width: 120px;
+}
+.request-builder input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+}
+.request-builder output {
+  display: block;
+  width: 100%;
+  font-size: 0.875rem;
+}
+.code-pane {
+  padding-top: 20px;
+}
+.api-sidebar > .page-note {
+  font-size: 0.8rem;
+}
